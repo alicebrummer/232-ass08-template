@@ -27,9 +27,11 @@
 /// Throws std::invalid_argument if indent is negative.
 std::string BinaryTree::formatSideways(int indent) const
 {
-    
-    // TODO: implement
-    return "";
+    if (indent < 0) throw std::invalid_argument("formatSideways: indent must not be negative");
+
+    std::string out;
+    sidewaysFrom(rootPtr, 0, indent, out);
+    return out;
 }
 
 /// Recursive helper: right subtree first, then the node, then the left subtree.

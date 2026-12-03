@@ -6,7 +6,6 @@
 #include "code.hpp"
 #include <cstdio>
 #include <fstream>
-#include <cstring>
 #include <string>
 
 // The sample tree used in many tests:  10 (left 5 (left 3, right 7), right 20)
