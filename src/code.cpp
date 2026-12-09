@@ -135,7 +135,7 @@ void BinaryTree::writeNode(const TreeNode *node, std::ofstream &out)
 void BinaryTree::save(const std::string &filename) const
 {
     std::ofstream out(filename, std::ios::binary);
-    if (!out) throw TreeFileError("Failed to open file for writing");
+    if (!out) throw TreeFileError("Failed to open file for writing: " + filename);
 
     out.write(kMagic, sizeof(kMagic));
     const std::int32_t count = this->count;
@@ -182,7 +182,7 @@ void BinaryTree::readNode(std::ifstream &in, TreeNode *parentPtr, TreeNode *&slo
 BinaryTree::BinaryTree(const std::string &filename) : rootPtr(nullptr), count(0)
 {
     std::ifstream in(filename, std::ios::binary);
-    if (!in) throw TreeFileError("Failed to open file for reading");
+    if (!in) throw TreeFileError("Failed to open file for reading: " + filename);
 
     char magic[4];
     in.read(magic, sizeof(magic));
