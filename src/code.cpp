@@ -4,18 +4,18 @@
 // ============================================================
 
 #include "code.hpp"
+#include <cstring>
 #include <format>
 #include <queue>
 #include <stack>
-
 // Uncomment the author block below and fill in your name:
 
-// std::string AUTHOR_NAME       = "Your Name";
-// std::string AUTHOR_AUTHORSHIP = "I acknowledge that I have worked on this "
-// "assignment independently, except where explicitly noted and referenced. "
-// "Any collaboration or use of external resources has been properly cited. "
-// "I am fully aware of the consequences of academic dishonesty and agree "
-// "to abide by the university's academic integrity policy.";
+std::string AUTHOR_NAME       = "Alice Brummer";
+std::string AUTHOR_AUTHORSHIP = "I acknowledge that I have worked on this "
+"assignment independently, except where explicitly noted and referenced. "
+"Any collaboration or use of external resources has been properly cited. "
+"I am fully aware of the consequences of academic dishonesty and agree "
+"to abide by the university's academic integrity policy.";
 
 // ===== BEGIN PART 1 (do not remove this marker) =====
 // ============================================================
@@ -104,7 +104,7 @@ std::string BinaryTree::formatDfs() const
     }
 
     // Remove the trailing space
-    if (!out.empty()) out.pop_back();
+    if (!out.empty()) out.back() = '\n';
 
     return out;
 }
